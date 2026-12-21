@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallVerdict — GenLayer</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header><img src="logo.svg" alt="RecallVerdict logo"><div><h1>RecallVerdict</h1><p class="tag">Is this exact product + model inside an official recall? Adjudicated on-chain from the regulator/manufacturer notice.</p></div>
+<div class="spacer"></div><div class="row"><span id="wallet" class="mut">wallet not connected</span>
+<button id="connectBtn" class="secondary" type="button">Connect wallet</button></div></header>
+<main>
+<section class="card"><h2>Submit for adjudication</h2>
+<p class="mut">Validators render the authoritative source page and must agree on two separate sub-verdicts inside GenLayer consensus (Studio Next, chain 61997); the final verdict is aggregated in contract code. Reading records below needs no wallet; submitting needs a wallet with test GEN.</p>
+<p><span class="badge">RECALLED</span> Product+model is in the recall · <span class="badge">NOT_RECALLED</span> Source says not recalled · <span class="badge">NOT_INCLUDED</span> Outside the recall scope · <span class="badge">UNRESOLVED</span> Not enough evidence</p>
+<form id="form">
+      <label for="product_name">Product name</label>
+      <input id="product_name" type="text" required placeholder="AnkerWork S500 Portable Conference Speakers">
+      <label for="model_or_lot">Model or lot</label>
+      <input id="model_or_lot" type="text" required placeholder="A3305">
+      <label for="source_url">Authoritative source URL (regulator / manufacturer recall notice)</label>
+      <input id="source_url" type="url" required placeholder="https://www.cpsc.gov/Recalls/…">
+<div class="row" style="margin-top:16px"><button id="submitBtn" type="submit">Submit on-chain</button></div>
+</form><div id="status" role="status"></div></section>
+<section class="card" id="detail"></section>
+<section class="card"><div class="row"><h2 style="margin:0">On-chain records (<span id="count">…</span>)</h2>
+<div class="spacer"></div><button id="refreshBtn" class="secondary" type="button">Refresh</button></div>
+<div id="records"><p class="mut">Loading…</p></div></section>
+</main>
+<footer>Contract <code>0xa1810652a78593762F56dB5cB3Bd332d8Fcf6de8</code> · GenLayer Studio Next (chain 61997) · RPC https://studio-dev.genlayer.com/api · Testnet only, no real funds.</footer>
+<script type="module" src="app.js"></script></body></html>
